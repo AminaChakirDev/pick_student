@@ -1,0 +1,229 @@
+.random-student-page {
+  padding: 2rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.random-student-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.random-student-title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.random-student-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s ease;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.btn-danger {
+  background: #f97316;
+  color: white;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+}
+
+/* Zone centrale : la "roulette" */
+.spinner-area {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #eff6ff, #fefce8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.spinner-label {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #6b7280;
+  margin-bottom: 0.75rem;
+}
+
+.spinner-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1rem 1.25rem;
+}
+
+.spinner-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 999px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #1f2933;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+}
+
+.spinner-name {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.spinner-status {
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+/* un petit effet quand ça "tourne" */
+.spinner-avatar.spinning {
+  animation: spinnerPulse 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes spinnerPulse {
+  from {
+    transform: scale(1);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.4);
+  }
+  to {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.6);
+  }
+}
+
+/* Bande des élèves avec avatar + % */
+.student-strip-container {
+  margin-top: 2.5rem;
+}
+
+.student-strip-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.student-strip {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 0.75rem 0.25rem 0.5rem;
+}
+
+.student-card {
+  min-width: 110px;
+  padding: 0.6rem 0.5rem;
+  border-radius: 1rem;
+  border: 1px solid #e5e7eb;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.student-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 14px rgba(148, 163, 184, 0.4);
+}
+
+.student-card.selected {
+  border-color: #f97316;
+  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.3),
+    0 6px 18px rgba(249, 115, 22, 0.6);
+  transform: translateY(-4px);
+}
+
+.student-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: white;
+}
+
+.student-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.student-prob {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+/* couleurs d'avatars (on en met quelques-unes, on alterne) */
+.student-avatar.color-0 {
+  background: #6366f1;
+}
+.student-avatar.color-1 {
+  background: #ec4899;
+}
+.student-avatar.color-2 {
+  background: #10b981;
+}
+.student-avatar.color-3 {
+  background: #f97316;
+}
+.student-avatar.color-4 {
+  background: #3b82f6;
+}
+.student-avatar.color-5 {
+  background: #8b5cf6;
+}
+.student-avatar.color-6 {
+  background: #14b8a6;
+}
+.student-avatar.color-7 {
+  background: #f59e0b;
+}
+.student-avatar.color-8 {
+  background: #ef4444;
+}
+.student-avatar.color-9 {
+  background: #0ea5e9;
+}
