@@ -56,6 +56,11 @@ export default function RandomStudentPage() {
 
   const spinIntervalRef = useRef<number | null>(null);
 
+  const [volunteerCandidate, setVolunteerCandidate] = useState<Student | null>(
+    null
+  );
+  const [isVolunteerModalOpen, setIsVolunteerModalOpen] = useState(false);
+
   // INIT : localStorage
   useEffect(() => {
     const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
@@ -176,6 +181,37 @@ export default function RandomStudentPage() {
   const weights = computeWeights(students);
   const totalWeight = weights.reduce((sum, w) => sum + w, 0);
 
+  function handleStudentClick(student: Student) {
+    // On évite de casser l'animation si la roue tourne
+    if (isSpinning) return;
+
+    setVolunteerCandidate(student);
+    setIsVolunteerModalOpen(true);
+  }
+
+  function handleConfirmVolunteer() {
+    if (!volunteerCandidate) return;
+
+    setStudents((prev) =>
+      prev.map((s) =>
+        s.id === volunteerCandidate.id
+          ? { ...s, participationCount: s.participationCount + 1 }
+          : s
+      )
+    );
+
+    // Optionnel : on peut aussi le considérer comme "sélectionné"
+    // setSelectedStudent(volunteerCandidate);
+
+    setVolunteerCandidate(null);
+    setIsVolunteerModalOpen(false);
+  }
+
+  function handleCancelVolunteer() {
+    setVolunteerCandidate(null);
+    setIsVolunteerModalOpen(false);
+  }
+
   return (
     <div className="random-student-page">
       <div className="random-student-header">
@@ -269,6 +305,7 @@ export default function RandomStudentPage() {
               <div
                 key={s.id}
                 className={"student-card" + (isSelected ? " selected" : "")}
+                onClick={() => handleStudentClick(s)}
               >
                 <div className={"student-avatar color-" + (index % 10)}>
                   {s.name.charAt(0).toUpperCase()}
@@ -282,6 +319,30 @@ export default function RandomStudentPage() {
           })}
         </div>
       </div>
+      {isVolunteerModalOpen && volunteerCandidate && (
+        <div className="modal-backdrop">
+          <div className="modal">
+            <p className="modal-text">
+              {volunteerCandidate.name} se porte volontaire pour corriger cet
+              exercice ?
+            </p>
+            <div className="modal-buttons">
+              <button
+                className="btn btn-primary"
+                onClick={handleConfirmVolunteer}
+              >
+                Oui, je participe 🙋‍♀️
+              </button>
+              <button
+                className="btn btn-secondary"
+                onClick={handleCancelVolunteer}
+              >
+                Annuler
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
